@@ -1,0 +1,81 @@
+<!-- 首页 -->
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-content">
+      <image
+        class="avatar"
+        src="{{userInfo.avatarUrl || '/images/avatar-default.png'}}"
+        mode="aspectFill"
+        wx:if="{{userInfo}}"
+      ></image>
+      <view class="header-info">
+        <text class="greeting">{{userInfo.nickname ? '你好，' + userInfo.nickname : '欢迎来到'}} 羽毛球技术分析</text>
+        <text class="subtitle">AI驱动的专业技术诊断</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新分析 -->
+  <view class="container">
+    <view class="card latest-analysis" wx:if="{{latestVideo}}">
+      <view class="card-title">最新分析</view>
+      <view class="analysis-info" bindtap="onViewLatest">
+        <view class="analysis-score">
+          <text class="score {{latestVideo.overallScore >= 80 ? 'score-high' : latestVideo.overallScore >= 60 ? 'score-medium' : 'score-low'}}">
+            {{latestVideo.overallScore || '--'}}
+          </text>
+          <text class="score-label">分</text>
+        </view>
+        <view class="analysis-details">
+          <view class="detail-item">
+            <text class="detail-label">状态：</text>
+            <text class="detail-value status-{{latestVideo.status}}">
+              {{latestVideo.status === 'completed' ? '已完成' : latestVideo.status === 'processing' ? '分析中' : '处理中'}}
+            </text>
+          </view>
+          <view class="detail-item" wx:if="{{latestVideo.duration}}">
+            <text class="detail-label">时长：</text>
+            <text class="detail-value">{{latestVideo.duration}}秒</text>
+          </view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="card">
+      <view class="card-title">快捷操作</view>
+      <view class="quick-actions">
+        <view
+          class="quick-action"
+          wx:for="{{quickActions}}"
+          wx:key="title"
+          bindtap="onQuickAction"
+          data-url="{{item.url}}"
+        >
+          <view class="quick-action-icon">{{item.icon}}</view>
+          <view class="quick-action-title">{{item.title}}</view>
+          <view class="quick-action-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 技术提示 -->
+    <view class="card tips-card">
+      <view class="card-title">技术提示</view>
+      <view class="tips-content" bindtap="onTapTip">
+        <view class="tips-icon">💡</view>
+        <view class="tips-text">点击获取今日技术提示</view>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="card about-card">
+      <view class="card-title">关于系统</view>
+      <view class="about-content">
+        <text>本系统使用MediaPipe Pose技术进行人体姿态检测，结合专业的羽毛球规则引擎，为您的技术动作提供详细的分析和建议。</text>
+      </view>
+    </view>
+  </view>
+</view>

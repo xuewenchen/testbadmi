@@ -1,0 +1,409 @@
+/* 分析结果页面样式 */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top-color: #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 30rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 评分卡片 */
+.score-card {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+  color: #fff;
+}
+
+.score-circle {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.score-number {
+  font-size: 120rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 32rpx;
+  margin-left: 8rpx;
+  opacity: 0.9;
+}
+
+.score-info {
+  text-align: center;
+}
+
+.score-level {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.score-message {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+/* 摘要卡片 */
+.summary-card {
+  margin-bottom: 24rpx;
+}
+
+.summary-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 问题卡片 */
+.issue-count {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+.issues-list {
+  margin-top: 16rpx;
+}
+
+.issue-item {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-left: 4rpx solid #ff4d4f;
+}
+
+.issue-item:last-child {
+  margin-bottom: 0;
+}
+
+.issue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.issue-category {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.issue-severity {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+.issue-severity.high {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+.issue-severity.medium {
+  background: #fffbe6;
+  color: #faad14;
+}
+
+.issue-severity.low {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.issue-problem {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 8rpx;
+}
+
+.issue-impact {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.empty-issues {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 建议卡片 */
+.suggestions-list {
+  margin-top: 16rpx;
+}
+
+.suggestion-item {
+  display: flex;
+  padding: 16rpx 0;
+  line-height: 1.8;
+}
+
+.suggestion-bullet {
+  color: #1890ff;
+  margin-right: 12rpx;
+}
+
+.suggestion-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.empty-suggestions {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+/* 诊断卡片 */
+.diagnoses-list {
+  margin-top: 16rpx;
+}
+
+.diagnosis-item {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.diagnosis-item:last-child {
+  margin-bottom: 0;
+}
+
+.diagnosis-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.diagnosis-explanation {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.diagnosis-causes,
+.diagnosis-time {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+.diagnosis-label {
+  color: #1890ff;
+  margin-right: 8rpx;
+}
+
+/* 指标卡片 */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.metric-item {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-name {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.metric-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1890ff;
+}
+
+/* 训练卡片 */
+.training-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+  border: 1rpx solid #b7eb8f;
+}
+
+.training-content {
+  display: flex;
+  align-items: center;
+}
+
+.training-icon {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.training-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.training-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #389e0d;
+  margin-bottom: 8rpx;
+}
+
+.training-desc {
+  font-size: 24rpx;
+  color: #5b8c00;
+}
+
+.training-arrow {
+  font-size: 48rpx;
+  color: #52c41a;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 40rpx;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+/* 反馈弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 10rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.feedback-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.feedback-item:last-child {
+  margin-bottom: 0;
+}
+
+.feedback-label {
+  font-size: 28rpx;
+  color: #333;
+  min-width: 140rpx;
+}
+
+.feedback-input {
+  flex: 1;
+  min-height: 120rpx;
+  padding: 16rpx;
+  border: 1rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  background: #fafafa;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-footer .btn {
+  flex: 1;
+}

@@ -1,0 +1,73 @@
+<!-- 历史记录页面 -->
+<view class="page-container">
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view
+      class="tab {{currentTab === 'all' ? 'tab-active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="all"
+    >
+      全部
+    </view>
+    <view
+      class="tab {{currentTab === 'completed' ? 'tab-active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="completed"
+    >
+      已完成
+    </view>
+    <view
+      class="tab {{currentTab === 'processing' ? 'tab-active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="processing"
+    >
+      分析中
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 视频列表 -->
+  <view class="container" wx:if="{{!loading}}">
+    <!-- 有视频 -->
+    <view class="video-list" wx:if="{{videos.length > 0}}">
+      <view
+        class="video-item"
+        wx:for="{{videos}}"
+        wx:key="id"
+        bindtap="onViewVideo"
+        data-id="{{item.id}}"
+      >
+        <view class="video-icon">🎥</view>
+        <view class="video-info">
+          <view class="video-header">
+            <text class="video-name">视频_{{item.id}}</text>
+            <view class="video-status {{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</view>
+          </view>
+          <view class="video-meta">
+            <text class="meta-item" wx:if="{{item.duration}}">⏱️ {{item.duration}}秒</text>
+            <text class="meta-item">📅 {{item.created_at}}</text>
+          </view>
+          <view class="video-score" wx:if="{{item.status === 'completed' && item.overall_score}}">
+            <text class="score {{getScoreClass(item.overall_score)}}">{{item.overall_score}}</text>
+            <text class="score-label">分</text>
+          </view>
+        </view>
+        <view class="video-arrow" catchtap="stopPropagation">
+          <!-- 操作菜单可以在这里展开 -->
+        </view>
+      </view>
+    </view>
+
+    <!-- 无视频 -->
+    <view class="empty-state" wx:if="{{videos.length === 0}}">
+      <view class="empty-icon">📹</view>
+      <text class="empty-text">还没有上传过视频</text>
+      <button class="btn btn-primary" bindtap="onUpload">去上传</button>
+    </view>
+  </view>
+</view>

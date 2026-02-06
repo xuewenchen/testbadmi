@@ -1,0 +1,120 @@
+<!-- 训练计划页面 -->
+<view class="page-container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载训练计划...</text>
+  </view>
+
+  <!-- 训练计划内容 -->
+  <view class="container" wx:if="{{!loading && trainingPlan}}">
+    <!-- 计划概览 -->
+    <view class="overview-card">
+      <view class="overview-icon">🎯</view>
+      <view class="overview-content">
+        <text class="overview-title">个性化训练计划</text>
+        <text class="overview-goal">{{trainingPlan.overall_goal || ''}}</text>
+      </view>
+    </view>
+
+    <!-- 计划时间 -->
+    <view class="time-card">
+      <view class="time-item">
+        <text class="time-label">开始时间</text>
+        <text class="time-value">{{trainingPlan.start_date || '-'}}</text>
+      </view>
+      <view class="time-divider">→</view>
+      <view class="time-item">
+        <text class="time-label">预计结束</text>
+        <text class="time-value">{{trainingPlan.end_date || '-'}}</text>
+      </view>
+      <view class="time-item">
+        <text class="time-label">总周数</text>
+        <text class="time-value">{{trainingPlan.total_weeks || 0}}周</text>
+      </view>
+    </view>
+
+    <!-- 训练阶段 -->
+    <view class="phases-card" wx:if="{{trainingPlan.phases && trainingPlan.phases.length > 0}}">
+      <view class="card-title">训练阶段</view>
+
+      <!-- 阶段标签 -->
+      <view class="phase-tabs">
+        <view
+          class="phase-tab {{currentPhase === index ? 'phase-tab-active' : ''}}"
+          wx:for="{{trainingPlan.phases}}"
+          wx:key="phase"
+          bindtap="onPhaseChange"
+          data-index="{{index}}"
+        >
+          <text class="phase-tab-text">阶段{{index + 1}}</text>
+          <text class="phase-tab-subtitle">{{item.title}}</text>
+        </view>
+      </view>
+
+      <!-- 阶段内容 -->
+      <view class="phase-content" wx:if="{{trainingPlan.phases[currentPhase]}}">
+        <view class="phase-description">{{trainingPlan.phases[currentPhase].description}}</view>
+
+        <!-- 关注领域 -->
+        <view class="focus-areas" wx:if="{{trainingPlan.phases[currentPhase].focus_areas}}">
+          <text class="focus-label">关注领域：</text>
+          <view class="focus-tags">
+            <text class="focus-tag" wx:for="{{trainingPlan.phases[currentPhase].focus_areas}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 阶段目标 -->
+        <view class="phase-goals" wx:if="{{trainingPlan.phases[currentPhase].goals}}">
+          <text class="goals-label">阶段目标：</text>
+          <view class="goals-list">
+            <text class="goal-item" wx:for="{{trainingPlan.phases[currentPhase].goals}}" wx:key="*this">• {{item}}</text>
+          </view>
+        </view>
+
+        <!-- 训练日历 -->
+        <view class="training-days">
+          <text class="days-title">训练安排</text>
+          <view class="days-list">
+            <view
+              class="day-item"
+              wx:for="{{trainingPlan.phases[currentPhase].days}}"
+              wx:key="day"
+              bindtap="onViewDay"
+              data-index="{{index}}"
+            >
+              <view class="day-number">Day {{item.day}}</view>
+              <view class="day-title">{{item.title}}</view>
+              <view class="day-info">
+                <text class="day-exercises">{{item.exercises?.length || 0}}项训练</text>
+                <text class="day-duration">{{item.total_duration}}</text>
+              </view>
+              <view class="day-arrow">›</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 训练建议 -->
+    <view class="tips-card" wx:if="{{trainingPlan.tips && trainingPlan.tips.length > 0}}">
+      <view class="card-title">💡 训练建议</view>
+      <view class="tips-list">
+        <view
+          class="tip-item"
+          wx:for="{{trainingPlan.tips}}"
+          wx:key="*this"
+        >
+          <text class="tip-bullet">•</text>
+          <text class="tip-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn btn-outline">导出计划</button>
+      <button class="btn btn-primary">开始训练</button>
+    </view>
+  </view>
+</view>

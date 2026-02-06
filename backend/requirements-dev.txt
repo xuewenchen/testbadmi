@@ -1,0 +1,15 @@
+# 基础依赖（不含 MediaPipe，用于 Python 3.13 测试）
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+redis>=5.0.0
+python-multipart>=0.0.6
+scipy>=1.11.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+sqlalchemy>=2.0.0
+aiofiles>=23.2.0
+filterpy>=1.4.5

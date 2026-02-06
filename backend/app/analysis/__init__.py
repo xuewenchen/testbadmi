@@ -1,0 +1,1 @@
+"""Video analysis engine initialization"""

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync:*)",
+      "Bash(arch:*)",
+      "Bash(/Users/chenxuewen/.local/bin/uv sync:*)",
+      "Bash(/Users/chenxuewen/.local/bin/uv python install:*)",
+      "Bash(curl:*)",
+      "Bash(/Users/chenxuewen/.local/bin/uv run python:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)"
+    ]
+  }
+}

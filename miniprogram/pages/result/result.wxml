@@ -1,0 +1,164 @@
+<!-- 分析结果页面 -->
+<view class="page-container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载分析结果...</text>
+  </view>
+
+  <!-- 结果内容 -->
+  <view class="container" wx:if="{{!loading && result}}">
+    <!-- 评分卡片 -->
+    <view class="score-card">
+      <view class="score-circle">
+        <text class="score-number">{{result.overall_score}}</text>
+        <text class="score-label">分</text>
+      </view>
+      <view class="score-info">
+        <text class="score-level">{{result.analysis_data?.feedback?.level || '-'}}</text>
+        <text class="score-message">{{result.analysis_data?.feedback?.message || ''}}</text>
+      </view>
+    </view>
+
+    <!-- 摘要 -->
+    <view class="card summary-card">
+      <view class="card-title">📊 分析摘要</view>
+      <view class="summary-content">
+        <text>{{result.analysis_data?.result?.summary || '暂无摘要'}}</text>
+      </view>
+    </view>
+
+    <!-- 发现的问题 -->
+    <view class="card issues-card">
+      <view class="card-title">
+        🔍 发现的问题
+        <text class="issue-count">{{result.analysis_data?.result?.issues?.length || 0}}个</text>
+      </view>
+      <view class="issues-list" wx:if="{{result.analysis_data?.result?.issues?.length > 0}}">
+        <view
+          class="issue-item"
+          wx:for="{{result.analysis_data?.result?.issues}}"
+          wx:key="type"
+        >
+          <view class="issue-header">
+            <view class="issue-category">{{item.category}}</view>
+            <view class="issue-severity {{item.severity}}">{{item.severity === 'high' ? '严重' : item.severity === 'medium' ? '中等' : '轻微'}}</view>
+          </view>
+          <view class="issue-problem">{{item.problem}}</view>
+          <view class="issue-impact" wx:if="{{item.score_impact}}">
+            影响分数：-{{item.score_impact}}分
+          </view>
+        </view>
+      </view>
+      <view class="empty-issues" wx:else>
+        <text class="empty-icon">🎉</text>
+        <text class="empty-text">没有发现明显问题，继续保持！</text>
+      </view>
+    </view>
+
+    <!-- 改进建议 -->
+    <view class="card suggestions-card">
+      <view class="card-title">💡 改进建议</view>
+      <view class="suggestions-list" wx:if="{{result.analysis_data?.result?.recommendations?.length > 0}}">
+        <view
+          class="suggestion-item"
+          wx:for="{{result.analysis_data?.result?.recommendations}}"
+          wx:key="*this"
+        >
+          <text class="suggestion-bullet">•</text>
+          <text class="suggestion-text">{{item}}</text>
+        </view>
+      </view>
+      <view class="empty-suggestions" wx:else>
+        <text class="empty-text">暂无具体建议</text>
+      </view>
+    </view>
+
+    <!-- 详细诊断 -->
+    <view class="card diagnoses-card">
+      <view class="card-title">🔬 详细诊断</view>
+      <view class="diagnoses-list" wx:if="{{result.analysis_data?.diagnoses?.length > 0}}">
+        <view
+          class="diagnosis-item"
+          wx:for="{{result.analysis_data?.diagnoses}}"
+          wx:key="type"
+        >
+          <view class="diagnosis-title">{{item.category}} - {{item.problem}}</view>
+          <view class="diagnosis-explanation">{{item.explanation}}</view>
+          <view class="diagnosis-causes" wx:if="{{item.causes?.length}}">
+            <text class="diagnosis-label">原因：</text>
+            <text>{{item.causes.join('、')}}</text>
+          </view>
+          <view class="diagnosis-time" wx:if="{{item.estimated_time}}">
+            <text class="diagnosis-label">预计改善时间：</text>
+            <text>{{item.estimated_time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 指标数据 -->
+    <view class="card metrics-card" wx:if="{{result.analysis_data?.result?.metrics}}">
+      <view class="card-title">📈 技术指标</view>
+      <view class="metrics-grid">
+        <view class="metric-item" wx:for="{{result.analysis_data?.result?.metrics}}" wx:key="index" wx:for-item="metric">
+          <text class="metric-name">{{metric}}</text>
+          <text class="metric-value">{{result.analysis_data?.result?.metrics[metric]}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 训练计划入口 -->
+    <view class="card training-card" bindtap="onViewTraining">
+      <view class="training-content">
+        <view class="training-icon">💪</view>
+        <view class="training-info">
+          <text class="training-title">查看个性化训练计划</text>
+          <text class="training-desc">根据分析结果为您定制的训练方案</text>
+        </view>
+      </view>
+      <view class="training-arrow">›</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn btn-outline" bindtap="onReanalyze">重新分析</button>
+      <button class="btn btn-outline" bindtap="onShowFeedback">反馈</button>
+      <button class="btn btn-primary" bindtap="onViewTraining">训练计划</button>
+    </view>
+  </view>
+</view>
+
+<!-- 反馈弹窗 -->
+<view class="modal-mask" wx:if="{{feedback.show}}" bindtap="onHideFeedback">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">反馈您的分析结果</text>
+      <view class="modal-close" bindtap="onHideFeedback">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="feedback-item">
+        <text class="feedback-label">评分：</text>
+        <rate value="{{feedback.rating}}" bindchange="onRatingChange" />
+      </view>
+      <view class="feedback-item">
+        <text class="feedback-label">分析准确吗？</text>
+        <switch checked="{{feedback.accurate}}" bindchange="onAccurateChange" />
+      </view>
+      <view class="feedback-item">
+        <text class="feedback-label">其他意见：</text>
+        <textarea
+          class="feedback-input"
+          value="{{feedback.comment}}"
+          placeholder="请输入您的意见..."
+          bindinput="onCommentInput"
+          maxlength="200"
+        ></textarea>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn btn-outline" bindtap="onHideFeedback">取消</button>
+      <button class="btn btn-primary" bindtap="onSubmitFeedback">提交</button>
+    </view>
+  </view>
+</view>

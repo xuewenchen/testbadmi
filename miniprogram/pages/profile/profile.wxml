@@ -1,0 +1,110 @@
+<!-- 个人中心页面 -->
+<view class="page-container">
+  <!-- 用户信息卡片 -->
+  <view class="profile-header">
+    <view class="avatar-wrapper">
+      <!-- <image
+        class="avatar"
+        src="{{/images/avatar-default.png}}"
+        mode="aspectFill"
+      ></image> -->
+      <view class="avatar-badge">用户</view>
+    </view>
+    <view class="user-info">
+      <view class="user-name" bindtap="onEditNickname">
+        {{userInfo.nickname || '未设置昵称'}}
+        <text class="edit-icon">✎</text>
+      </view>
+      <view class="user-id">ID: {{userInfo.id || '-'}}</view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-container">
+    <view class="stat-item">
+      <text class="stat-value">{{stats?.totalVideos || 0}}</text>
+      <text class="stat-label">上传视频</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats?.completedVideos || 0}}</text>
+      <text class="stat-label">已分析</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats?.averageScore || '--'}}</text>
+      <text class="stat-label">平均分</text>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-section">
+    <view class="menu-title">我的</view>
+    <view class="menu-list">
+      <view
+        class="menu-item"
+        bindtap="onMenuTap"
+        data-action="videos"
+      >
+        <view class="menu-icon">📹</view>
+        <text class="menu-label">我的视频</text>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view
+        class="menu-item"
+        bindtap="onMenuTap"
+        data-action="training"
+      >
+        <view class="menu-icon">💪</view>
+        <text class="menu-label">训练计划</text>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view
+        class="menu-item"
+        bindtap="onMenuTap"
+        data-action="settings"
+      >
+        <view class="menu-icon">⚙️</view>
+        <text class="menu-label">设置</text>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">其他</view>
+    <view class="menu-list">
+      <view
+        class="menu-item"
+        bindtap="onMenuTap"
+        data-action="help"
+      >
+        <view class="menu-icon">❓</view>
+        <text class="menu-label">使用帮助</text>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view
+        class="menu-item"
+        bindtap="onMenuTap"
+        data-action="about"
+      >
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-label">关于</text>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view
+        class="menu-item"
+        bindtap="onClearCache"
+      >
+        <view class="menu-icon">🗑️</view>
+        <text class="menu-label">清除缓存</text>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="onLogout">
+    退出登录
+  </view>
+</view>
